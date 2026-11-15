@@ -1890,4 +1890,29 @@ function extractAttributes(element) {
       }
 
 
-      generateSignature("Quinn Waverly", "Founder and CEO", "TechCo")
+      generateSignature("Quinn Waverly", "Founder and CEO", "TechCo");
+
+
+
+
+      function daysUntilWeekend(dateString) {
+
+    
+        return  new Date(dateString).getDay() === 0 || new Date(dateString).getDay() === 6 ?  "It's the weekend!"  : `${6 - new Date(dateString).getDay()} ${6 - new Date(dateString).getDay() === 1 ? 'day' : 'days'} until the weekend.`;
+      }
+
+
+      daysUntilWeekend("2025-11-16")
+
+    //   new Intl.DateTimeFormat('en-US', {
+    //     weekday: 'long'
+    // }).format(date);
+
+
+
+    function shiftArray(arr, n) {
+        n = ((n % arr.length) + arr.length) % arr.length;
+            return arr.slice(n).concat(arr.slice(0, n))
+    
+      }
+      shiftArray([1, 2, 3], -1)
