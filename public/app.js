@@ -1915,4 +1915,91 @@ function extractAttributes(element) {
             return arr.slice(n).concat(arr.slice(0, n))
     
       }
-      shiftArray([1, 2, 3], -1)
+      shiftArray([1, 2, 3], -1);
+
+
+
+
+
+
+      function isMatch(fingerprintA, fingerprintB) {
+          let difff =[];
+          let ddd = fingerprintA.split('');
+          let ddd2 = fingerprintB.split('');
+        if(fingerprintA.length === fingerprintB.length){
+           for (let i = 0; i < ddd.length; i++) {
+               if(ddd[i] != ddd2[i]){
+                   difff.push(ddd2[i]);
+               }
+               
+           }
+           return fingerprintA.length/10 >= difff.length ? true : false;
+        }else{
+            return false;
+        }
+    
+      }
+
+
+      isMatch("helloworld", "helloworld");
+
+
+
+
+      function countRectangles(width, height) {
+
+        return width*(width+1)*height*(height+1)/4;
+      }
+
+
+      countRectangles(1, 3);
+
+
+
+      function gcd(x, y) {
+        let dd = x%y
+
+         while(dd != 0){
+             let ddd = dd
+           
+           dd = y % dd;
+           y = ddd;
+       
+         }
+
+        return y;
+      }
+
+
+      gcd(4, 6)
+
+
+
+      function convert(heading) {
+       const head = /^ *(#{1,6}) +(.+)$/;
+       if(head.test(heading)){
+        let result = heading.match(/^ *(#{1,6}) +(.+)$/);
+        return `<h${result[1].length}>${result[2]}</h${result[1].length}>`
+       }else{
+           return 'Invalid format';
+       }
+      
+      }
+
+
+      convert("# My level 1 heading");
+
+
+
+
+      function oneHundred(chars) {
+          let word =chars;
+          console.log(word);
+         for(let i=chars.length;i<=100;i+=chars.length){
+            word += chars;
+         }
+         return word.slice(0,100);
+      }
+
+
+      oneHundred("One hundred ")
