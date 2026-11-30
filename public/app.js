@@ -2002,4 +2002,128 @@ function extractAttributes(element) {
       }
 
 
-      oneHundred("One hundred ")
+      oneHundred("One hundred ");
+
+
+
+
+      function scaleRecipe(ingredients, scale) {
+        let result = ingredients.map(ingredient => {
+         let ing =  ingredient.split(" ");
+         return `${Number(ing[0]) * scale} ${ing.slice(1).join(" ")}`;
+            
+        });
+
+        return result;
+      }
+
+
+      scaleRecipe(["2 C Flour", "1.5 T Sugar"], 2);
+
+
+
+
+      function lcm(a, b) {
+        return Math.abs(a * b) / gcd(a, b);
+      }
+
+
+      function gcd(x, y) {
+        let dd = x%y
+
+         while(dd != 0){
+             let ddd = dd
+           
+           dd = y % dd;
+           y = ddd;
+       
+         }
+
+        return y;
+      }
+
+
+ 
+      function longestWord(sentence) {
+          let words = sentence.split(" ").map(w => w.replace(/[^a-zA-Z]/g, ""));
+          let longest  = words[0];
+          words.slice(1).forEach(w=>{
+            if(w.length > longest.length){
+                longest  = w
+            }
+        })
+        return longest
+      }
+
+
+      longestWord("Hello coding challenge.")
+
+
+
+      function detectAI(text) {
+          const dashes = text.match(/-/g);
+          const sss = text.match(/\([^)]*\)/g);
+          const www = text.match(/[A-Za-z]{7,}/g);
+          if(dashes && dashes.length >= 2){     
+            return 'AI'
+          }
+        
+
+          if(sss && sss.length >=2){
+            return 'AI'
+          }
+
+
+          if(www && www.length >= 3){
+            return 'AI'
+          }
+
+          return 'Human'
+      }
+
+
+
+
+      detectAI("The quick brown fox jumped over the lazy dog.")
+
+
+
+      function getNextLocation(matrix) {
+        let previous = [];
+        let current = [];
+        for(let i =0;i<matrix.length;i++){
+            for (let j = 0; j< matrix[i].length; j++) {
+                if (matrix[i][j] === 1) {
+                    previous = [i, j];
+                }
+                
+                if (matrix[i][j] === 2) {
+                    current = [i, j];
+                }
+                
+            }
+        }
+        let rowDirection = current[0] - previous[0];
+        let colDirection = current[1] - previous[1];
+
+        let nextRow = current[0] + rowDirection;
+        let nextCol = current[1] + colDirection;
+
+
+        if(nextRow < 0 || nextRow >= matrix.length){
+            rowDirection *= -1;
+            nextRow = current[0] + rowDirection;
+        }
+
+        if(nextCol < 0 || nextCol >= matrix[0].length){
+            colDirection *= -1;
+            nextCol = current[1] + colDirection;
+        }
+
+
+        return [nextRow, nextCol];
+      }
+
+
+
+      getNextLocation([[0,0,0,0], [0,0,0,0], [0,1,2,0], [0,0,0,0]])
