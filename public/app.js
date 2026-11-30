@@ -2174,3 +2174,59 @@ function extractAttributes(element) {
 
 
       calculateAge("2000-12-01")
+
+
+
+      function isFizzBuzz(sequence) {
+      
+        for (let i = 0; i < sequence.length; i++) {
+            let num = i + 1;
+            let expected = num;
+            if(num % 15 === 0){
+                expected = "FizzBuzz";
+            }else if(num % 3 === 0){
+                expected = "Fizz"
+            }else if(num % 5 === 0){
+                expected = "Buzz"
+            }
+            if (sequence[i] !== expected) {
+                return false;
+            }
+        }
+        return true;
+      }
+
+
+      isFizzBuzz([1, 2, 3, 4]);
+
+
+
+      function fizzBuzz(n) {
+          let result =[];
+        for(let i =1;i<=n;i++){
+            if(i % 15 === 0){
+                result.push('FizzBuzz');
+            }else if(i % 3 === 0){
+                result.push('Fizz');
+            }else if(i % 5 === 0){
+                result.push('Buzz');
+            }else{
+              
+                result.push(i);
+            }
+        }
+        return result;
+      }
+
+
+
+      fizzBuzz(20);
+
+      function isValidMessage(message, validator) {
+        const initials =  message.split(" ").map(w=>w.slice(0,1)).join("")
+
+      
+        return initials.toLowerCase() === validator.toLowerCase();
+      }
+
+      isValidMessage("The quick brown fox jumps over the lazy dog.", "TQBFJOTLD")
