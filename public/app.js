@@ -2126,4 +2126,32 @@ function extractAttributes(element) {
 
 
 
-      getNextLocation([[0,0,0,0], [0,0,0,0], [0,1,2,0], [0,0,0,0]])
+      getNextLocation([[0,0,0,0], [0,0,0,0], [0,1,2,0], [0,0,0,0]]);
+
+
+
+
+
+      function compare(word, guess) {
+        let result = Array(guess.length).fill("0");
+        let availableLetters = [...word];
+
+        for(let i =0;i<word.length;i++){
+            if(word[i] === guess[i]){
+                result[i] ='2';
+                availableLetters[i] = null;
+            }
+        }
+        for(let i =0;i<guess.length;i++){
+            if(result[i] !== '2'){
+                const index = availableLetters.indexOf(guess[i]);
+                if (index !== -1) {
+                    result[i] = "1"; 
+                    availableLetters.splice(index, 1); 
+                  }
+            }
+        }
+        return result.join("");
+      }
+
+      compare("APPLE", "POPPA")
