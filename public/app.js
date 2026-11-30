@@ -2154,4 +2154,23 @@ function extractAttributes(element) {
         return result.join("");
       }
 
-      compare("APPLE", "POPPA")
+      compare("APPLE", "POPPA");
+
+
+
+      function calculateAge(birthday) {
+        let  ddd = "2025-11-27";
+        let referenceDate = new Date(ddd);
+        let newd = new Date(birthday);
+        let age = referenceDate.getFullYear() - newd.getFullYear();
+        let mmm = referenceDate.getMonth() - newd.getMonth();
+        console.log(mmm);
+        if(mmm < 0){
+            return age - 1;
+        }
+        return age;
+      }
+
+
+
+      calculateAge("2000-12-01")
