@@ -2229,4 +2229,102 @@ function extractAttributes(element) {
         return initials.toLowerCase() === validator.toLowerCase();
       }
 
-      isValidMessage("The quick brown fox jumps over the lazy dog.", "TQBFJOTLD")
+      isValidMessage("The quick brown fox jumps over the lazy dog.", "TQBFJOTLD");
+
+
+
+
+
+      function convertToKm(miles) {
+        let miless  = 1.60934;
+        return (miles*miless).toFixed(2) ;
+      }
+
+      convertToKm(21)
+
+
+      function countCharacters(sentence) {
+       
+      const letters =    sentence.replace(/[^a-zA-Z]/g, "").toLowerCase().split("");
+
+
+      const counts= {};
+
+
+      letters.forEach(l=>{
+          counts[l] = (counts[l] || 0)+1;
+      });
+      return Object.entries(counts).sort(([a],[b])=> a.localeCompare(b)).map(([l,c])=>
+          `${l} ${c}`
+      )
+      }
+
+
+      countCharacters("hello world");
+
+
+
+
+let lap1 = 34
+let lap2 = 33
+let lap3 = 36
+function calculateTips(){
+    console.log(lap1 +  lap2 + lap3);
+}
+
+calculateTips();
+
+
+let lapsCompleted = 0
+
+// Create a function that increments the lapsCompleted variable with one
+// Run it three times
+
+function incLap(){
+    for (let i = 0; i < 3; i++) {
+        lapsCompleted = lapsCompleted + 1;
+    }
+}
+
+incLap();
+console.log(lapsCompleted);
+
+
+let counte  = 0;
+
+function increment(){
+    counte += 1;
+    document.getElementById("count").innerText = counte;
+}
+let saveEl = document.getElementById('save-el');
+function save(){
+    let varb = counte +' - ';
+    saveEl.textContent += varb;
+    document.getElementById("count").textContent = 0;
+    counte = 0;
+    console.log(counte);
+}   
+
+let userName = "test";
+let message = "You have tree new notifications";
+let messageToUser = message + ', ' + userName + '!';
+
+
+let name ="Cornado";
+let greeting ="Hi, my name is ";
+
+let myGreeting = greeting + name;
+console.log(myGreeting);
+
+
+
+let welcomeEl = document.getElementById("welcome-el")
+
+let name = "Per Harald Borgen"
+let greeting = "Welcome back "
+
+welcomeEl.innerText = greeting + name 
+
+
+
+welcomeEl.innerText += '👋';
