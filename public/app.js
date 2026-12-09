@@ -2328,3 +2328,128 @@ welcomeEl.innerText = greeting + name
 
 
 welcomeEl.innerText += '👋';
+
+
+let firstName ='';
+let lastName ='';
+let fullName = firstName + ' '+ lastName;
+
+console.log(fullName);
+
+
+let name = "Linda"
+let greeting = "Hi there"
+
+function hello(){
+    console.log(greeting +', ' + name +'!');
+}
+
+
+let myPoints = 3
+
+function add3Points(){
+    myPoints+=3;
+}
+
+function remove1Point(){
+    myPoints -=1;
+}
+
+console.log(myPoints);
+
+
+
+let num1 = 8
+let num2 = 2
+document.getElementById("num1-el").textContent = num1
+document.getElementById("num2-el").textContent = num2
+let sum = document.getElementById("sum-el");
+
+
+
+function add(){
+    sum.textContent += num1 + num2;
+}
+
+function subtract(){
+    sum.textContent += num1 - num2;
+}
+
+function divide(){
+    sum.textContent += num1 / num2;
+}
+function multiply(){
+    sum.textContent += num1 * num2;
+}
+
+
+
+function mostFrequent(arr) {
+    const result = new Map(); 
+    arr.forEach(a=>{
+        result.set(a, (result.get(a) || 0) +1);
+    })
+    
+    return [...result.entries()].reduce((max, current)=>
+        current[1] > max[1] ? current : max
+    )[0];
+  }
+
+
+  mostFrequent([true, false, "false", "true", false]);
+
+
+
+  function convertToKgs(lbs) {
+      let kg = lbs  * 0.453592;
+      let messageP ='';
+      let messageK ='';
+      if(lbs  === 1){
+        messageP = `${lbs} pound equals`;
+      }else{
+        messageP = `${lbs} pounds equals`;
+      }
+    
+      if(kg.toFixed(2) === '1.00'){
+        messageK = ` ${kg.toFixed(2)} kilogram.`;
+      }else{
+        messageK = ` ${kg.toFixed(2)} kilograms.`;
+      }
+
+
+    return messageP + messageK;
+  }
+
+
+  convertToKgs(2.20462);
+
+
+
+
+  function compressString(sentence) {
+   let arr =  sentence.split(' ');
+    let result = [];
+    let count = 1;
+    for(let i = 1;i<arr.length;i++){
+            if(arr[i] === arr[i-1]){
+                count++;
+            }else{
+                result.push([arr[i-1],count]) 
+                count = 1;
+            }
+           
+    }
+    result.push([arr[arr.length-1],count]) 
+    return result.map(([word,count])=>{
+       if(count >1){
+        return `${word}(${count})`
+       }else{
+       return  `${word}`
+       }
+    }).join(' ');
+  }
+  compressString("I have have have apples")
+
+
+
+  compressString("yes yes yes please");
